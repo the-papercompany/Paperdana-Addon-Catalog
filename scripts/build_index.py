@@ -38,6 +38,7 @@ ALLOWED_DOWNLOAD_HOSTS = {
     "api.github.com",
 }
 MAX_DOWNLOAD_BYTES = 150 * 1024 * 1024
+MAX_DOC_CHARS = 60000
 
 
 def _ver_tuple(ver: str) -> Tuple[int, ...]:
@@ -179,6 +180,64 @@ def read_manifest_from_zip(zip_bytes: bytes, aid: str) -> Optional[Dict[str, Any
     return None
 
 
+def read_doc_from_zip(zip_bytes: bytes, aid: str, filename: str) -> str:
+    """ZIP 패키지 루트 또는 <id>/ 하위에서 README.md/CHANGELOG.md 텍스트를 읽는다."""
+    target = filename.lower()
+    with zipfile.ZipFile(io.BytesIO(zip_bytes), "r") as zf:
+        candidates = [
+            n for n in zf.namelist()
+            if (n.lower() == target or n.lower().endswith(f"/{target}")) and n.count("/") <= 1
+        ]
+        # <aid>/<filename> 우선
+        candidates.sort(key=lambda n: (0 if n.lower() == f"{aid.lower()}/{target}" else 1, len(n)))
+        for name in candidates:
+            try:
+                text = zf.read(name).decode("utf-8", errors="replace").strip()
+                if text:
+                    return text[:MAX_DOC_CHARS]
+            except Exception:
+                continue
+    return ""
+
+
+def fetch_raw_doc(repo: str, tag: str, aid: str, tag_mode: str, filename: str) -> str:
+    paths = [f"addons/{aid}/{filename}", filename] if tag_mode == "prefixed" else [filename]
+    for p in paths:
+        url = f"https://raw.githubusercontent.com/{repo}/{urllib.parse.quote(tag, safe='')}/{p}"
+        try:
+            text = _http_get(url, accept="text/plain", max_bytes=256 * 1024).decode("utf-8", errors="replace").strip()
+            if text:
+                return text[:MAX_DOC_CHARS]
+        except Exception:
+            continue
+    return ""
+
+
+def _extract_changelog_notes(body: str) -> str:
+    """GitHub 릴리즈 본문에서 순수 변경 내역만 추출한다 (<!-- changelog --> 태그·sha256·JSON 블록 제거)."""
+    raw = str(body or "").strip()
+    m = re.search(r"<!--\s*changelog\s*-->\s*(.*?)\s*<!--\s*/changelog\s*-->", raw, re.S)
+    if m:
+        return m.group(1).strip()[:20000]
+    raw = re.sub(r"\n?sha256:\s*[0-9a-fA-F]{64}.*\Z", "", raw, flags=re.S)
+    return raw.strip()[:20000]
+
+
+def _extract_changelog_section(changelog_text: str, version: str) -> str:
+    """CHANGELOG.md 에서 지정 버전의 제목 줄(## ver — YYYY-MM-DD)과 본문을 함께 추출한다."""
+    if not changelog_text or not version:
+        return ""
+    pattern = re.compile(rf"^##\s*\[?v?{re.escape(version)}\]?(?:\s|$).*$", re.M)
+    m = pattern.search(changelog_text)
+    if not m:
+        return ""
+    start = m.start()
+    after_head = m.end()
+    next_h = re.search(r"^##\s+", changelog_text[after_head:], re.M)
+    body = changelog_text[start : after_head + next_h.start()] if next_h else changelog_text[start:]
+    return body.strip()[:20000]
+
+
 def fetch_raw_manifest(repo: str, tag: str, aid: str, tag_mode: str) -> Optional[Dict[str, Any]]:
     paths = [f"addons/{aid}/addon.json", "addon.json"] if tag_mode == "prefixed" else ["addon.json"]
     for p in paths:
@@ -251,6 +310,7 @@ def build_index(sources: Dict[str, Dict[str, Any]], token: str, existing: Dict[s
         if not manifest:
             manifest = fetch_raw_manifest(repo, tag, aid, meta["tag_mode"])
 
+        zip_bytes: Optional[bytes] = None
         if not sha256 or not manifest:
             zip_bytes = _http_get(download_url, accept="application/octet-stream", max_bytes=MAX_DOWNLOAD_BYTES)
             if not sha256:
@@ -267,6 +327,28 @@ def build_index(sources: Dict[str, Dict[str, Any]], token: str, existing: Dict[s
         if meta["source"] == "partner" and author != meta.get("verified_author"):
             raise ValueError(f"{aid}@{tag}: partner 애드온의 author({author!r})가 verified_author({meta.get('verified_author')!r})와 다릅니다.")
 
+        readme_text = fetch_raw_doc(repo, tag, aid, meta["tag_mode"], "README.md")
+        changelog_text = fetch_raw_doc(repo, tag, aid, meta["tag_mode"], "CHANGELOG.md")
+        if (not readme_text or not changelog_text):
+            if zip_bytes is None:
+                try:
+                    zip_bytes = _http_get(download_url, accept="application/octet-stream", max_bytes=MAX_DOWNLOAD_BYTES)
+                except Exception:
+                    zip_bytes = b""
+            if zip_bytes:
+                if not readme_text:
+                    readme_text = read_doc_from_zip(zip_bytes, aid, "README.md")
+                if not changelog_text:
+                    changelog_text = read_doc_from_zip(zip_bytes, aid, "CHANGELOG.md")
+
+        notes_text = _extract_changelog_notes(str(rel.get("body") or ""))
+        if changelog_text and not re.match(r"^##\s+", notes_text):
+            sec = _extract_changelog_section(changelog_text, ver)
+            if sec:
+                notes_text = sec
+        if not notes_text and changelog_text:
+            notes_text = changelog_text[:20000]
+
         entry: Dict[str, Any] = {
             "source": meta["source"],
             "repo": repo,
@@ -276,9 +358,13 @@ def build_index(sources: Dict[str, Dict[str, Any]], token: str, existing: Dict[s
             "sha256": sha256,
             "size": int(zip_asset.get("size") or 0),
             "published_at": str(rel.get("published_at") or ""),
-            "notes": str(rel.get("body") or "")[:20000],
+            "notes": notes_text,
             "manifest": manifest,
         }
+        if readme_text:
+            entry["readme"] = readme_text
+        if changelog_text:
+            entry["changelog"] = changelog_text
         if meta.get("verified_author"):
             entry["verified_author"] = meta["verified_author"]
         if meta.get("min_version"):
