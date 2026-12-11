@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "addons": {
+    "ocr":           { "source": "official", "repo": "the-papercompany/PdAddon-essentials", "tag_mode": "prefixed" },
+    "citemap":       { "source": "official", "repo": "the-papercompany/PdAddon-essentials", "tag_mode": "prefixed" },
+    "shelfstats":    { "source": "official", "repo": "the-papercompany/PdAddon-essentials", "tag_mode": "prefixed" },
+    "crossread":     { "source": "official", "repo": "the-papercompany/PdAddon-essentials", "tag_mode": "prefixed" },
+    "metaeditplus":  { "source": "official", "repo": "the-papercompany/PdAddon-essentials", "tag_mode": "prefixed" },
+    "rhwp_viewer":   { "source": "official", "repo": "the-papercompany/PdAddon-rhwp-viewer", "tag_mode": "standalone" },
+    "rhwp_editor":   { "source": "official", "repo": "the-papercompany/PdAddon-rhwp-editor", "tag_mode": "standalone" },
+    "univer_sheets": { "source": "official", "repo": "the-papercompany/PdAddon-univer-sheets", "tag_mode": "standalone" },
+    "excalidraw":    { "source": "official", "repo": "the-papercompany/PdAddon-excalidraw", "tag_mode": "standalone" },
+    "shelfbridge":   { "source": "official", "repo": "the-papercompany/PdAddon-shelfbridge", "tag_mode": "standalone" }
+  }
+}
