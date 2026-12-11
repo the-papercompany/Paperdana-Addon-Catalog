@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-11T13:47:31Z",
+  "addons": {
+    "excalidraw": {
+      "source": "official",
+      "repo": "the-papercompany/PdAddon-excalidraw",
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "download_url": "https://github.com/the-papercompany/PdAddon-excalidraw/releases/download/v0.1.0/excalidraw-0.1.0.zip",
+      "sha256": "551406bbb7ca5b25eedea8bd1d0ac7fffd3100cf3bf1308e848bd04f28eb3003",
+      "size": 15845171,
+      "published_at": "2026-12-10T20:19:21Z",
+      "notes": "<!-- changelog -->\n## 0.1.0 — 2026-12-10\n- 화이트보드 첫 공개\n<!-- /changelog -->\n\nsha256: 551406bbb7ca5b25eedea8bd1d0ac7fffd3100cf3bf1308e848bd04f28eb3003\n\n```json\n{\n  \"id\": \"excalidraw\",\n  \"name\": \"화이트보드\",\n  \"version\": \"0.1.0\",\n  \"description\": \"페이퍼다나 앱에서 화이트보드를 그리고 연결 문서(.excalidraw)로 저장합니다.\",\n  \"categories\": [\n    \"editing\",\n    \"organize\"\n  ],\n  \"icon\": {\n    \"light\": \"icon-light.svg\",\n    \"dark\": \"icon-dark.svg\"\n  },\n  \"author\": \"페이퍼컴퍼니\",\n  \"license\": \"MIT\",\n  \"repository\": \"https://github.com/the-papercompany/PdAddon-excalidraw\",\n  \"api_version\": 1,\n  \"entries\": {\n    \"right_rail\": {\n      \"icon\": {\n        \"light\": \"icon-light.svg\",\n        \"dark\": \"icon-dark.svg\"\n      },\n      \"label\": \"화이트보드\"\n    },\n    \"workspace_page\": {\n      \"icon\": {\n        \"light\": \"icon-light.svg\",\n        \"dark\": \"icon-dark.svg\"\n      },\n      \"label\": \"화이트보드\",\n      \"layout\": \"canvas\",\n      \"launch_mode\": \"inspector_expand\",\n      \"toolbar\": true,\n      \"singleton\": true\n    }\n  },\n  \"has_settings\": true\n}\n```\n",
+      "manifest": {
+        "id": "excalidraw",
+        "name": "화이트보드",
+        "version": "0.1.0",
+        "description": "페이퍼다나 앱에서 화이트보드를 그리고 연결 문서(.excalidraw)로 저장합니다.",
+        "categories": [
+          "editing",
+          "organize"
+        ],
+        "icon": {
+          "light": "icon-light.svg",
+          "dark": "icon-dark.svg"
+        },
+        "author": "페이퍼컴퍼니",
+        "license": "MIT",
+        "repository": "https://github.com/the-papercompany/PdAddon-excalidraw",
+        "api_version": 1,
+        "entries": {
+          "right_rail": {
+            "icon": {
+              "light": "icon-light.svg",
+              "dark": "icon-dark.svg"
+            },
+            "label": "화이트보드"
+          },
+          "workspace_page": {
+            "icon": {
+              "light": "icon-light.svg",
+              "dark": "icon-dark.svg"
+            },
+            "label": "화이트보드",
+            "layout": "canvas",
+            "launch_mode": "inspector_expand",
+            "toolbar": true,
+            "singleton": true
+          }
+        },
+        "has_settings": true
+      }
+    },
+    "rhwp_editor": {
+      "source": "official",
+      "repo": "the-papercompany/PdAddon-rhwp-editor",
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "download_url": "https://github.com/the-papercompany/PdAddon-rhwp-editor/releases/download/v0.1.0/rhwp_editor-0.1.0.zip",
+      "sha256": "5c1157f5fb4318d049205db49dc147273fc154044fddf2583a45afadd75daebb",
+      "size": 41289334,
+      "published_at": "2026-12-10T20:19:09Z",
+      "notes": "<!-- changelog -->\n## 0.1.0 — 2026-12-10\n- 한글문서 에디터 첫 공개\n<!-- /changelog -->\n\nsha256: 5c1157f5fb4318d049205db49dc147273fc154044fddf2583a45afadd75daebb\n\n```json\n{\n  \"id\": \"rhwp_editor\",\n  \"name\": \"한글문서 에디터\",\n  \"version\": \"0.1.0\",\n  \"description\": \"페이퍼다나 앱에서 한컴오피스 한글 문서(.hwp, .hwpx)를 편집합니다.\",\n  \"categories\": [\n    \"editing\",\n    \"reading\"\n  ],\n  \"icon\": {\n    \"light\": \"icon-light.svg\",\n    \"dark\": \"icon-dark.svg\"\n  },\n  \"author\": \"페이퍼컴퍼니\",\n  \"license\": \"MIT\",\n  \"repository\": \"https://github.com/the-papercompany/PdAddon-rhwp-editor\",\n  \"api_version\": 1,\n  \"entries\": {\n    \"right_rail\": {\n      \"icon\": {\n        \"light\": \"icon-light.svg\",\n        \"dark\": \"icon-dark.svg\"\n      },\n      \"label\": \"한글문서 에디터\"\n    },\n    \"workspace_page\": {\n      \"icon\": {\n        \"light\": \"icon-light.svg\",\n        \"dark\": \"icon-dark.svg\"\n      },\n      \"label\": \"한글문서 에디터\",\n      \"layout\": \"canvas\",\n      \"toolbar_mode\": \"docked\",\n      \"launch_mode\": \"inspector_expand\",\n      \"toolbar\": true,\n      \"singleton\": true\n    }\n  },\n  \"has_settings\": true\n}\n```\n",
+      "manifest": {
+        "id": "rhwp_editor",
+        "name": "한글문서 에디터",
+        "version": "0.1.0",
+        "description": "페이퍼다나 앱에서 한컴오피스 한글 문서(.hwp, .hwpx)를 편집합니다.",
+        "categories": [
+          "editing",
+          "reading"
+        ],
+        "icon": {
+          "light": "icon-light.svg",
+          "dark": "icon-dark.svg"
+        },
+        "author": "페이퍼컴퍼니",
+        "license": "MIT",
+        "repository": "https://github.com/the-papercompany/PdAddon-rhwp-editor",
+        "api_version": 1,
+        "entries": {
+          "right_rail": {
+            "icon": {
+              "light": "icon-light.svg",
+              "dark": "icon-dark.svg"
+            },
+            "label": "한글문서 에디터"
+          },
+          "workspace_page": {
+            "icon": {
+              "light": "icon-light.svg",
+              "dark": "icon-dark.svg"
+            },
+            "label": "한글문서 에디터",
+            "layout": "canvas",
+            "toolbar_mode": "docked",
+            "launch_mode": "inspector_expand",
+            "toolbar": true,
+            "singleton": true
+          }
+        },
+        "has_settings": true
+      }
+    },
+    "rhwp_viewer": {
+      "source": "official",
+      "repo": "the-papercompany/PdAddon-rhwp-viewer",
+      "version": "0.0.4",
+      "tag": "v0.0.4",
+      "download_url": "https://github.com/the-papercompany/PdAddon-rhwp-viewer/releases/download/v0.0.4/rhwp_viewer-0.0.4.zip",
+      "sha256": "16a9f1cfdcbc126bfb9980e025a19b68dad080606b3cdad7564b1476a5432431",
+      "size": 11180076,
+      "published_at": "2026-12-10T20:02:45Z",
+      "notes": "<!-- changelog -->\n## 0.0.4 — 2026-12-11\n- 상단 도구 막대에서 `[목록]` 버튼을 제거하고 우측 인스펙터 확장(`<`)과 연동\n- 우측 인스펙터 파일 열기 드롭존, 연결 문서 목록, 필터·정렬, 상태 배지 규격 통일\n<!-- /changelog -->\n\nsha256: 16a9f1cfdcbc126bfb9980e025a19b68dad080606b3cdad7564b1476a5432431\n\n```json\n{\n  \"id\": \"rhwp_viewer\",\n  \"name\": \"한글문서 뷰어\",\n  \"version\": \"0.0.4\",\n  \"description\": \"페이퍼다나 앱에서 한컴오피스 한글 문서(.hwp, .hwpx, .hml)를 열람합니다.\",\n  \"categories\": [\n    \"reading\"\n  ],\n  \"icon\": {\n    \"light\": \"icon.svg\",\n    \"dark\": \"icon.svg\"\n  },\n  \"author\": \"페이퍼컴퍼니\",\n  \"license\": \"MIT\",\n  \"repository\": \"https://github.com/the-papercompany/PdAddon-rhwp-viewer\",\n  \"api_version\": 1,\n  \"entries\": {\n    \"right_rail\": {\n      \"icon\": {\n        \"light\": \"icon.svg\",\n        \"dark\": \"icon.svg\"\n      },\n      \"label\": \"한글문서 뷰어\"\n    },\n    \"workspace_page\": {\n      \"icon\": {\n        \"light\": \"icon.svg\",\n        \"dark\": \"icon.svg\"\n      },\n      \"label\": \"한글문서 뷰어\",\n      \"layout\": \"canvas\",\n      \"launch_mode\": \"inspector_expand\",\n      \"toolbar\": true,\n      \"singleton\": true\n    }\n  },\n  \"has_settings\": true\n}\n```\n",
+      "manifest": {
+        "id": "rhwp_viewer",
+        "name": "한글문서 뷰어",
+        "version": "0.0.4",
+        "description": "페이퍼다나 앱에서 한컴오피스 한글 문서(.hwp, .hwpx, .hml)를 열람합니다.",
+        "categories": [
+          "reading"
+        ],
+        "icon": {
+          "light": "icon.svg",
+          "dark": "icon.svg"
+        },
+        "author": "페이퍼컴퍼니",
+        "license": "MIT",
+        "repository": "https://github.com/the-papercompany/PdAddon-rhwp-viewer",
+        "api_version": 1,
+        "entries": {
+          "right_rail": {
+            "icon": {
+              "light": "icon.svg",
+              "dark": "icon.svg"
+            },
+            "label": "한글문서 뷰어"
+          },
+          "workspace_page": {
+            "icon": {
+              "light": "icon.svg",
+              "dark": "icon.svg"
+            },
+            "label": "한글문서 뷰어",
+            "layout": "canvas",
+            "launch_mode": "inspector_expand",
+            "toolbar": true,
+            "singleton": true
+          }
+        },
+        "has_settings": true
+      }
+    },
+    "shelfbridge": {
+      "source": "official",
+      "repo": "the-papercompany/PdAddon-shelfbridge",
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "download_url": "https://github.com/the-papercompany/PdAddon-shelfbridge/releases/download/v0.1.1/shelfbridge-0.1.1.zip",
+      "sha256": "c0dc8f1cbf483febc546204b1f95a969bb5096444481bce4f3349213f0afb0cd",
+      "size": 95044,
+      "published_at": "2026-12-10T20:18:00Z",
+      "notes": "<!-- changelog -->\n## 0.1.1 — 2026-12-11\n- 애드온 카테고리(연동) 메타데이터 추가\n<!-- /changelog -->\n\nsha256: c0dc8f1cbf483febc546204b1f95a969bb5096444481bce4f3349213f0afb0cd\n\n```json\n{\n  \"id\": \"shelfbridge\",\n  \"name\": \"서재 발행소\",\n  \"version\": \"0.1.1\",\n  \"description\": \"서재를 외부 저장소나 공유 폴더로 발행하고 열람·구독합니다.\",\n  \"categories\": [\n    \"integration\"\n  ],\n  \"icon\": \"icon.svg\",\n  \"author\": \"페이퍼컴퍼니\",\n  \"license\": \"AGPL-3.0\",\n  \"repository\": \"https://github.com/the-papercompany/PdAddon-shelfbridge\",\n  \"api_version\": 1,\n  \"entries\": {\n    \"right_rail\": {\n      \"icon\": \"icon.svg\",\n      \"label\": \"서재 발행소\"\n    },\n    \"workspace_page\": {\n      \"icon\": \"icon.svg\",\n      \"label\": \"서재 발행소\",\n      \"layout\": \"document\",\n      \"singleton\": true,\n      \"launch_mode\": \"tab\",\n      \"toolbar\": true\n    }\n  },\n  \"has_settings\": true\n}\n```\n",
+      "manifest": {
+        "id": "shelfbridge",
+        "name": "서재 발행소",
+        "version": "0.1.1",
+        "description": "서재를 외부 저장소나 공유 폴더로 발행하고 열람·구독합니다.",
+        "categories": [
+          "integration"
+        ],
+        "icon": "icon.svg",
+        "author": "페이퍼컴퍼니",
+        "license": "AGPL-3.0",
+        "repository": "https://github.com/the-papercompany/PdAddon-shelfbridge",
+        "api_version": 1,
+        "entries": {
+          "right_rail": {
+            "icon": "icon.svg",
+            "label": "서재 발행소"
+          },
+          "workspace_page": {
+            "icon": "icon.svg",
+            "label": "서재 발행소",
+            "layout": "document",
+            "singleton": true,
+            "launch_mode": "tab",
+            "toolbar": true
+          }
+        },
+        "has_settings": true
+      }
+    },
+    "univer_sheets": {
+      "source": "official",
+      "repo": "the-papercompany/PdAddon-univer-sheets",
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "download_url": "https://github.com/the-papercompany/PdAddon-univer-sheets/releases/download/v0.1.0/univer_sheets-0.1.0.zip",
+      "sha256": "d1ec60c371031fd756282376612c342c9e3e3db140ce795e24f8f53358ef74d8",
+      "size": 2901865,
+      "published_at": "2026-12-10T20:19:30Z",
+      "notes": "<!-- changelog -->\n## 0.1.0 — 2026-12-10\n- 스프레드시트 첫 공개\n<!-- /changelog -->\n\nsha256: d1ec60c371031fd756282376612c342c9e3e3db140ce795e24f8f53358ef74d8\n\n```json\n{\n  \"id\": \"univer_sheets\",\n  \"name\": \"스프레드시트\",\n  \"version\": \"0.1.0\",\n  \"description\": \"페이퍼다나 앱에서 .xlsx·.csv·.tsv 연결 문서를 열고 편집합니다.\",\n  \"categories\": [\n    \"editing\",\n    \"analysis\"\n  ],\n  \"icon\": {\n    \"light\": \"icon-light.svg\",\n    \"dark\": \"icon-dark.svg\"\n  },\n  \"author\": \"페이퍼컴퍼니\",\n  \"license\": \"MIT\",\n  \"repository\": \"https://github.com/the-papercompany/PdAddon-univer-sheets\",\n  \"api_version\": 1,\n  \"entries\": {\n    \"right_rail\": {\n      \"icon\": {\n        \"light\": \"icon-light.svg\",\n        \"dark\": \"icon-dark.svg\"\n      },\n      \"label\": \"스프레드시트\"\n    },\n    \"workspace_page\": {\n      \"icon\": {\n        \"light\": \"icon-light.svg\",\n        \"dark\": \"icon-dark.svg\"\n      },\n      \"label\": \"스프레드시트\",\n      \"layout\": \"canvas\",\n      \"toolbar_mode\": \"docked\",\n      \"launch_mode\": \"inspector_expand\",\n      \"toolbar\": true,\n      \"singleton\": true\n    }\n  },\n  \"has_settings\": true\n}\n```\n",
+      "manifest": {
+        "id": "univer_sheets",
+        "name": "스프레드시트",
+        "version": "0.1.0",
+        "description": "페이퍼다나 앱에서 .xlsx·.csv·.tsv 연결 문서를 열고 편집합니다.",
+        "categories": [
+          "editing",
+          "analysis"
+        ],
+        "icon": {
+          "light": "icon-light.svg",
+          "dark": "icon-dark.svg"
+        },
+        "author": "페이퍼컴퍼니",
+        "license": "MIT",
+        "repository": "https://github.com/the-papercompany/PdAddon-univer-sheets",
+        "api_version": 1,
+        "entries": {
+          "right_rail": {
+            "icon": {
+              "light": "icon-light.svg",
+              "dark": "icon-dark.svg"
+            },
+            "label": "스프레드시트"
+          },
+          "workspace_page": {
+            "icon": {
+              "light": "icon-light.svg",
+              "dark": "icon-dark.svg"
+            },
+            "label": "스프레드시트",
+            "layout": "canvas",
+            "toolbar_mode": "docked",
+            "launch_mode": "inspector_expand",
+            "toolbar": true,
+            "singleton": true
+          }
+        },
+        "has_settings": true
+      }
+    }
+  }
+}
