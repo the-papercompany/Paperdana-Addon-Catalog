@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T03:41:27Z",
+  "generated_at": "2026-12-29T06:26:45Z",
   "addons": {
     "citemap": {
       "source": "official",
@@ -102,8 +102,8 @@
       "version": "0.1.1",
       "tag": "v0.1.1",
       "download_url": "https://github.com/the-papercompany/PdAddon-dana/releases/download/v0.1.1/dana-0.1.1.zip",
-      "sha256": "cdf6fd780c3de8235a30c4f5fa5e95c7b8f01b2fa026f8c8464bb947e68e4540",
-      "size": 80925535,
+      "sha256": "a3516e56152bad0d17b25a649567aaca36db8fe7efa7b983729aea591f11617c",
+      "size": 80941811,
       "published_at": "2026-12-28T19:04:36Z",
       "notes": "## 0.1.1 - 2026-12-29\n\n### 버그 수정 (`0.1.1`)\n- **시메지 고양이(페퍼) 세로 흰 줄 잔상 수정 (`overlay.js`, `pet_actor.js`)**:\n  - 다나가 정지 중인 고양이 옆을 지나갈 때 부분 재그리기(`dirty-rect`) 클립 경계가 고양이 몸 위를 관통하며 비정수 디스플레이 배율(Windows 125%/150%)에서 1px 세로 슬릿이 생기던 현상을 해결했습니다.\n  - 겹치는 정지 캐릭터 영역 전체를 포함하도록 `expandRegionsToEncloseActors()` 확장을 추가하고, `clearRect`·`clip`을 물리 픽셀 정수 좌표로 정렬했습니다.",
       "manifest": {
