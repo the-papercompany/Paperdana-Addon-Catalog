@@ -113,6 +113,8 @@ def validate_sources(raw: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
             entry["verified_author"] = verified_author
         if meta.get("min_version"):
             entry["min_version"] = str(meta["min_version"]).strip()
+        if meta.get("featured") is True:
+            entry["featured"] = True
         cleaned[aid] = entry
     return cleaned
 
@@ -369,6 +371,8 @@ def build_index(sources: Dict[str, Dict[str, Any]], token: str, existing: Dict[s
             entry["verified_author"] = meta["verified_author"]
         if meta.get("min_version"):
             entry["min_version"] = meta["min_version"]
+        if meta.get("featured") is True:
+            entry["featured"] = True
         out_addons[aid] = entry
 
     generated_at = existing.get("generated_at") or ""
