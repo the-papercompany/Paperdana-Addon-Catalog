@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T19:05:14Z",
+  "generated_at": "2026-12-29T03:41:27Z",
   "addons": {
     "citemap": {
       "source": "official",
@@ -203,6 +203,41 @@
       },
       "readme": "# 화이트보드\n\n페이퍼다나 앱에서 화이트보드를 그리고 서재 연결 문서(`.excalidraw`)로 저장합니다.\n\n## 주요 기능\n- 서재 연결 문서(`.excalidraw`) 열기, 덮어쓰기(`Ctrl+S` / `Cmd+S`), 다른 논문·컬렉션에 사본 저장(`Ctrl+Shift+S` / `Cmd+Shift+S`)\n- 로컬 `.excalidraw` 파일 끌어놓기 열기 및 PNG 이미지·`.excalidraw` 내려받기\n- 연결 문서 클릭 시 화이트보드로 바로 열기(설정에서 전환)\n\n## 오픈소스\n- [Excalidraw](https://github.com/excalidraw/excalidraw) (`@excalidraw/excalidraw` v0.18.1, MIT)",
       "changelog": "# 변경 이력\n\n## 0.1.0 — 2026-12-10\n- 화이트보드 첫 공개"
+    },
+    "hanja": {
+      "source": "partner",
+      "repo": "1Q-iNiSiE/PdAddon-hanja",
+      "version": "0.1.7",
+      "tag": "v0.1.7",
+      "download_url": "https://github.com/1Q-iNiSiE/PdAddon-hanja/releases/download/v0.1.7/hanja-0.1.7.zip",
+      "sha256": "f9d4124b484b7be939f47ee481d667404cf62c2d64f40000d91b8b0e3c987357",
+      "size": 2564831,
+      "published_at": "2026-12-11T18:06:35Z",
+      "notes": "## 0.1.7\n- 애드온 작성자 표기를 `博多`로 변경하고 `언어`(`language`) 카테고리를 추가.\n- 문서 및 스크립트 헤더의 불필요한 영문 저작권 문구 제거.",
+      "manifest": {
+        "id": "hanja",
+        "name": "簡易字典",
+        "version": "0.1.7",
+        "description": "한자를 드래그하면 뜻과 음을 알려줍니다.",
+        "icon": "icon.png",
+        "author": "博多",
+        "categories": [
+          "language"
+        ],
+        "license": "MIT",
+        "repository": "https://github.com/1Q-iNiSiE/PdAddon-hanja",
+        "api_version": 1,
+        "entries": {
+          "right_rail": {
+            "icon": "icon.png",
+            "label": "簡易字典"
+          }
+        },
+        "has_settings": true
+      },
+      "readme": "## 하는 일\n- **한자 풀이 팝업**: PDF 리더나 서지 상세 화면에서 한자를 드래그하면 훈·음, 한자어 독음, 부수·획수, 이체자를 작은 팝업으로 바로 보여 줍니다. 한자어는 단어 단위로 끊어 독음을 찾습니다.\n- **한자 검색**: 우측 사이드바 패널에서 한자나 한글 음·훈을 입력해 찾아봅니다. 음이 같은 글자가 먼저 나옵니다.\n- **漢字 수첩**: 팝업의 ☆를 눌러 논문·페이지별로 한자를 모으고, 최근 찾은 한자를 다시 보며, 항목에서 해당 논문 페이지로 바로 이동하거나 CSV로 내보냅니다.\n\n## 쓰는 법\n1. PDF 리더나 서지 상세 화면에서 한자가 있는 글을 드래그하면 풀이 팝업이 뜹니다. 글자 줄의 ☆를 누르면 수첩에 저장되고 ★로 바뀝니다. (형광펜 등 주석 도구가 켜져 있을 때는 팝업이 자동으로 숨겨집니다.)\n2. 우측 사이드바에서 **簡易字典** 버튼을 누르면 인스펙터 패널이 열립니다. 상단의 **드래그 팝업** 스위치로 드래그 풀이 기능을 바로 켜고 끄고, 한자·독음 검색과 이 논문 / 전체 수첩, 최근 기록을 확인할 수 있습니다.\n3. 수첩이나 최근 기록의 논문·페이지 링크를 누르면 다른 논문은 새 탭의 리더로 열리고, 현재 보고 있는 논문은 해당 페이지로 바로 이동합니다.\n\n## 밖으로 보내는 것\n- 한자 풀이와 검색은 모두 기기 안의 사전으로 처리하며 아무것도 보내지 않습니다.\n- 팝업의 **네이버 사전** 링크를 직접 누를 때만 찾은 글자가 네이버 한자사전으로 전달됩니다.\n\n## 서재 파일을 바꾸는지\n바꾸지 않음. PDF와 서재의 기존 파일은 건드리지 않고, 수첩과 조회 기록만 이 애드온의 데이터 폴더에 저장합니다.\n\n## 비용 · 계정\n없음\n\n## 출처 · 라이선스\n- 애드온 코드: MIT License\n- 한자 훈·음 및 한자어 독음 데이터: [libhangul](https://github.com/libhangul/libhangul) (`data/hanja/hanja.txt`) — 3-Clause BSD License, Copyright (c) 2005, 2006 Choe Hwanjin\n- 부수·획수·영어 뜻·이체자 데이터: [Unicode Unihan Database 18.0.0](https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip) — Unicode License v3, Copyright © 1991-2026 Unicode, Inc.\n- 아이콘 서체: Slideyouran (演示悠然小楷) — SIL Open Font License 1.1, Copyright 2019–2020 The SlideFont Project Authors (렌더링된 `icon.png`만 포함, 폰트 파일 미포함)\n- 전문은 애드온 폴더 내 `THIRD_PARTY_NOTICES.txt` 및 저장소 `LICENSE`에서 확인할 수 있습니다.",
+      "changelog": "## 0.1.7\n- 애드온 작성자 표기를 `博多`로 변경하고 `언어`(`language`) 카테고리를 추가.\n- 문서 및 스크립트 헤더의 불필요한 영문 저작권 문구 제거.\n\n## 0.1.6\n- 풀이 팝업(`네이버 사전`) 및 수첩·기록 바로가기 링크 아이콘을 코어 내장 `external-link`로 교체.\n- 설정 패널과 인스펙터에 코어 공식 래퍼(`.settings-side-panel.ssp-detail.addon-panel`, `.settings-rows-group`)를 적용해 여백과 스위치 정렬을 복구.\n\n## 0.1.5\n- 레일(16px) 시인성을 높이기 위해 Slideyouran(演示悠然小楷) 서체 기반 버건디·금박 `字` 아이콘으로 교체.\n- `README.md`, `THIRD_PARTY_NOTICES.txt`, `LICENSE`에 아이콘 서체(SIL OFL 1.1) 출처 명시.\n\n## 0.1.4\n- 애드온 아이콘을 고전 양장 자전 스타일의 투명 PNG(`icon.png`)로 교체.\n\n## 0.1.3\n- 애드온 비활성 상태에서 PDF 바깥 드래그 리스너가 불필요하게 동작하지 않도록 보완.\n\n## 0.1.2\n- 앱 정보(`README.md`)에 사전 데이터 출처(libhangul · Unicode Unihan 18.0.0) 및 라이선스 명시.\n- ZIP 설치 시에도 서드파티 라이선스 전문이 남도록 `THIRD_PARTY_NOTICES.txt` 동봉.\n\n## 0.1.1\n- 현재 화면(`view`) 기준으로 활성 논문을 정확히 판별하도록 수정.\n- 수첩·기록에서 다른 논문 링크를 클릭하면 바로 옆 새 탭으로 열도록 개선.\n- 인스펙터 및 설정 화면을 Paperdana 기본 디자인 토큰과 공용 컴포넌트로 정리.\n\n## 0.1.0\n**簡易字典** 첫 공개.",
+      "verified_author": "博多"
     },
     "metaeditplus": {
       "source": "official",
