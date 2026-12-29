@@ -11,6 +11,7 @@
     "univer_sheets": { "source": "official", "repo": "the-papercompany/PdAddon-univer-sheets", "tag_mode": "standalone" },
     "excalidraw":    { "source": "official", "repo": "the-papercompany/PdAddon-excalidraw", "tag_mode": "standalone" },
     "shelfbridge":   { "source": "official", "repo": "the-papercompany/PdAddon-shelfbridge", "tag_mode": "standalone" },
-    "dana":          { "source": "official", "repo": "the-papercompany/PdAddon-dana", "tag_mode": "standalone" }
+    "dana":          { "source": "official", "repo": "the-papercompany/PdAddon-dana", "tag_mode": "standalone" },
+    "hanja":         { "source": "partner", "repo": "1Q-iNiSiE/PdAddon-hanja", "tag_mode": "standalone", "verified_author": "博多" }
   }
 }
